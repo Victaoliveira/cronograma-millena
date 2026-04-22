@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma de Conteúdo — @millenagomesf</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep: #44316e;
+  --mid: #9b7fad;
+  --cream: #f0ebe7;
+  --white: #ffffff;
+  --deep-dark: #2e1f52;
+  --mid-light: #c4afd4;
+  --feed-color: #44316e;
+  --story-color: #7c4f9e;
+  --reel-color: #b5399a;
+  --text: #1a1228;
+  --muted: #7a6f8e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f7f4f1;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--deep);
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.header::after {
+  content:'';
+  position:absolute; bottom:-1px; left:0; right:0; height:40px;
+  background: #f7f4f1;
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.header-inner { max-width: 1200px; margin: 0 auto; }
+.header-tag {
+  font-family:'Syne',sans-serif;
+  font-size:11px; font-weight:700;
+  letter-spacing:4px; text-transform:uppercase;
+  color: var(--mid-light); margin-bottom:12px;
+}
+.header h1 {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(28px,4vw,44px);
+  font-weight:800; color:var(--white);
+  line-height:1.1; margin-bottom:12px;
+}
+.header h1 span { color:var(--mid-light); }
+.header-sub {
+  font-size:14px; font-weight:300;
+  color:rgba(255,255,255,0.55);
+  max-width:600px; line-height:1.6;
+}
+.header-meta {
+  display:flex; gap:24px; margin-top:28px; flex-wrap:wrap;
+}
+.meta-pill {
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:100px;
+  padding:6px 16px;
+  font-size:12px; font-weight:500;
+  color:rgba(255,255,255,0.7);
+  display:flex; align-items:center; gap:6px;
+}
+.meta-pill strong { color:var(--white); }
+
+/* ── LEGEND + STRATEGY ── */
+.top-section {
+  max-width:1200px; margin:0 auto;
+  padding:40px 40px 0;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.legend-box, .strategy-box {
+  background:var(--white);
+  border-radius:12px;
+  padding:28px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.box-title {
+  font-family:'Syne',sans-serif;
+  font-size:13px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:16px;
+}
+.legend-items { display:flex; flex-direction:column; gap:10px; }
+.legend-item { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:500; color:var(--text); }
+.legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.dot-feed { background:var(--feed-color); }
+.dot-story { background:var(--story-color); }
+.dot-reel { background:var(--reel-color); }
+.dot-off { background:#d0cdd8; }
+
+.strategy-phases { display:flex; flex-direction:column; gap:8px; }
+.phase-row {
+  display:flex; align-items:center; gap:12px;
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:13px;
+}
+.phase-row.p1 { background:#f0ebe7; }
+.phase-row.p2 { background:#ede8f4; }
+.phase-row.p3 { background:#f4e8f4; }
+.phase-row.p4 { background:#44316e; color:var(--white); }
+.phase-num {
+  font-family:'Syne',sans-serif;
+  font-weight:800; font-size:15px;
+  min-width:24px;
+}
+.phase-name { font-weight:600; flex:1; }
+.phase-weeks { font-size:11px; opacity:0.65; font-weight:400; }
+
+/* ── MAIN CONTENT ── */
+.main {
+  max-width:1200px; margin:0 auto;
+  padding:32px 40px 60px;
+}
+
+/* ── PHASE HEADER ── */
+.phase-header {
+  margin: 48px 0 20px;
+  padding: 24px 28px;
+  border-radius:12px;
+  display:flex; align-items:center; gap:20px;
+}
+.phase-header.ph1 { background:linear-gradient(135deg,#f5f0eb,#ede8e0); border-left:4px solid #c4b5a0; }
+.phase-header.ph2 { background:linear-gradient(135deg,#ede8f4,#e4dcf0); border-left:4px solid var(--mid); }
+.phase-header.ph3 { background:linear-gradient(135deg,#f4e8f4,#ecd8f0); border-left:4px solid var(--reel-color); }
+.phase-header.ph4 { background:linear-gradient(135deg,var(--deep),var(--deep-dark)); border-left:4px solid var(--mid-light); }
+.ph-icon { font-size:32px; }
+.ph-title {
+  font-family:'Syne',sans-serif;
+  font-size:18px; font-weight:800;
+  color:var(--text);
+}
+.phase-header.ph4 .ph-title { color:var(--white); }
+.ph-desc { font-size:13px; color:var(--muted); margin-top:4px; line-height:1.5; }
+.phase-header.ph4 .ph-desc { color:rgba(255,255,255,0.6); }
+.ph-goal {
+  margin-left:auto;
+  text-align:right;
+}
+.ph-goal-label { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+.phase-header.ph4 .ph-goal-label { color:rgba(255,255,255,0.5); }
+.ph-goal-val { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:var(--deep); }
+.phase-header.ph4 .ph-goal-val { color:var(--mid-light); }
+
+/* ── WEEK BLOCK ── */
+.week-block {
+  margin-bottom:24px;
+  background:var(--white);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.week-header {
+  padding:16px 24px;
+  background:var(--cream);
+  display:flex; align-items:center; gap:12px;
+  cursor:pointer;
+  user-select:none;
+}
+.week-num {
+  font-family:'Syne',sans-serif;
+  font-size:11px; font-weight:800;
+  letter-spacing:3px; text-transform:uppercase;
+  color:var(--mid); min-width:72px;
+}
+.week-title {
+  font-family:'Syne',sans-serif;
+  font-size:15px; font-weight:700;
+  color:var(--deep); flex:1;
+}
+.week-toggle {
+  font-size:18px; color:var(--mid);
+  transition:transform 0.3s;
+}
+.week-block.open .week-toggle { transform:rotate(45deg); }
+.week-body {
+  max-height:0; overflow:hidden;
+  transition:max-height 0.5s ease;
+}
+.week-block.open .week-body { max-height:9999px; }
+
+/* ── DAY ROWS ── */
+.day-table { width:100%; border-collapse:collapse; }
+.day-row { border-bottom:1px solid #f0ebe7; }
+.day-row:last-child { border-bottom:none; }
+.day-cell { padding:16px 20px; vertical-align:top; }
+.day-label {
+  font-family:'Syne',sans-serif;
+  font-size:11px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  color:var(--muted); width:80px;
+  padding-top:18px;
+}
+.day-off { color:#d0ccd9; font-style:italic; font-size:13px; padding:16px 20px; }
+
+/* ── POST CARD ── */
+.post-card {
+  background:#faf9fb;
+  border-radius:8px;
+  padding:14px 16px;
+  margin-bottom:8px;
+  border-left:3px solid transparent;
+  position:relative;
+}
+.post-card:last-child { margin-bottom:0; }
+.post-card.feed { border-left-color:var(--feed-color); }
+.post-card.story { border-left-color:var(--story-color); }
+.post-card.reel { border-left-color:var(--reel-color); }
+.post-card.story-seq { border-left-color:var(--story-color); background:#fdf9ff; }
+
+.post-type-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:9px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:3px 8px; border-radius:100px;
+  margin-bottom:8px;
+}
+.badge-feed { background:#ede8f4; color:var(--feed-color); }
+.badge-story { background:#f3e8fc; color:var(--story-color); }
+.badge-reel { background:#fce8f8; color:var(--reel-color); }
+
+.post-title {
+  font-family:'Syne',sans-serif;
+  font-size:13px; font-weight:700;
+  color:var(--text); margin-bottom:6px;
+}
+.post-copy {
+  font-size:12px; color:var(--muted);
+  line-height:1.65; margin-bottom:8px;
+  font-style:italic;
+  background:rgba(0,0,0,0.02);
+  padding:8px 10px;
+  border-radius:4px;
+  border-left:2px solid #e0d9ea;
+}
+.post-copy strong { color:var(--text); font-style:normal; font-weight:600; }
+.post-tips {
+  display:flex; flex-wrap:wrap; gap:6px;
+  margin-top:6px;
+}
+.tip-tag {
+  font-size:10px; font-weight:500;
+  background:#f0ebe7; color:#6b5f7e;
+  padding:3px 8px; border-radius:100px;
+}
+.tip-tag.cta { background:#44316e; color:white; }
+.tip-tag.viral { background:#b5399a; color:white; }
+.tip-tag.engagement { background:#7c4f9e; color:white; }
+
+/* ── METRICS ROW ── */
+.metrics-row {
+  max-width:1200px; margin:0 auto;
+  padding:0 40px 0;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:16px; margin-bottom:0;
+}
+.metric-card {
+  background:var(--white);
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.metric-icon { font-size:22px; margin-bottom:6px; }
+.metric-val {
+  font-family:'Syne',sans-serif;
+  font-size:20px; font-weight:800;
+  color:var(--deep);
+}
+.metric-label { font-size:11px; color:var(--muted); margin-top:3px; line-height:1.4; }
+
+/* ── TIPS SECTION ── */
+.tips-section {
+  max-width:1200px; margin:32px auto 0;
+  padding:0 40px;
+}
+.tips-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.tip-card {
+  background:var(--white);
+  border-radius:12px; padding:24px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.tip-card-icon { font-size:24px; margin-bottom:10px; }
+.tip-card-title {
+  font-family:'Syne',sans-serif;
+  font-size:13px; font-weight:700;
+  color:var(--deep); margin-bottom:8px;
+}
+.tip-card p {
+  font-size:12px; color:var(--muted);
+  line-height:1.7;
+}
+.tip-card ul {
+  font-size:12px; color:var(--muted);
+  line-height:1.7; padding-left:16px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .top-section { grid-template-columns:1fr; }
+  .metrics-row { grid-template-columns:1fr 1fr; }
+  .tips-grid { grid-template-columns:1fr; }
+  .header { padding:32px 20px 40px; }
+  .main, .top-section, .metrics-row, .tips-section { padding-left:16px; padding-right:16px; }
+  .ph-goal { display:none; }
+  .day-label { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <p class="header-tag">Estratégia de Conteúdo</p>
+    <h1>Cronograma <span>@millenagomesf</span></h1>
+    <p class="header-sub">8 semanas de aquecimento de público + sequência de lançamento do FFT em Casa. Do perfil frio às primeiras vendas.</p>
+    <div class="header-meta">
+      <div class="meta-pill">📅 <strong>8 semanas</strong> de cronograma</div>
+      <div class="meta-pill">📱 <strong>Story + Feed + Reels</strong></div>
+      <div class="meta-pill">👁️ Meta: <strong>400 → 3.000+ views</strong></div>
+      <div class="meta-pill">🥊 <strong>FFT em Casa</strong> — lançamento na semana 7</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP SECTION -->
+<div class="top-section">
+  <div class="legend-box">
+    <p class="box-title">Tipos de conteúdo</p>
+    <div class="legend-items">
+      <div class="legend-item"><div class="legend-dot dot-reel"></div> <strong>Reels</strong> — alcance orgânico, viralização, novos seguidores</div>
+      <div class="legend-item"><div class="legend-dot dot-feed"></div> <strong>Feed (carrossel/foto)</strong> — autoridade, salvamentos, tráfego para o perfil</div>
+      <div class="legend-item"><div class="legend-dot dot-story"></div> <strong>Stories</strong> — aquecimento diário, engajamento, relacionamento</div>
+      <div class="legend-item"><div class="legend-dot dot-off"></div> <strong>Descanso</strong> — dias sem post obrigatório</div>
+    </div>
+  </div>
+  <div class="strategy-box">
+    <p class="box-title">Fases da estratégia</p>
+    <div class="strategy-phases">
+      <div class="phase-row p1"><span class="phase-num">①</span><span class="phase-name">Reativação</span><span class="phase-weeks">Semanas 1–2 · Reaquecer quem já segue</span></div>
+      <div class="phase-row p2"><span class="phase-num">②</span><span class="phase-name">Autoridade</span><span class="phase-weeks">Semanas 3–4 · Posicionar como especialista</span></div>
+      <div class="phase-row p3"><span class="phase-num">③</span><span class="phase-name">Desejo</span><span class="phase-weeks">Semanas 5–6 · Criar necessidade pelo produto</span></div>
+      <div class="phase-row p4"><span class="phase-num">④</span><span class="phase-name">Lançamento</span><span class="phase-weeks">Semanas 7–8 · Carrinho aberto + vendas</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<!-- ══════════════════════════════════════
+     FASE 1 — REATIVAÇÃO
+══════════════════════════════════════ -->
+<div class="phase-header ph1">
+  <div class="ph-icon">🔥</div>
+  <div>
+    <div class="ph-title">FASE 1 — REATIVAÇÃO DO PÚBLICO</div>
+    <div class="ph-desc">Semanas 1 e 2 · Objetivo: fazer o algoritmo lembrar que você existe e reaquecer quem já segue. Nada de vender. Só aparecer, gerar identificação e curiosidade.</div>
+  </div>
+  <div class="ph-goal">
+    <div class="ph-goal-label">Meta de views</div>
+    <div class="ph-goal-val">400 → 800</div>
+  </div>
+</div>
+
+<!-- SEMANA 1 -->
+<div class="week-block open">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-num">Semana 1</span>
+    <span class="week-title">Quebrar o silêncio — "Eu voltei e tenho algo pra te mostrar"</span>
+    <span class="week-toggle">+</span>
+  </div>
+  <div class="week-body">
+    <table class="day-table">
+
+      <tr class="day-row">
+        <td class="day-label">SEG</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"O que acontece com a mulher que começa a lutar"</div>
+            <div class="post-copy">
+              Mostre 5 transformações reais — não físicas. Postura. Voz. Limite. Presença. Coragem.<br><br>
+              <strong>Legenda:</strong> "Tem mulher que começa o FFT querendo emagrecer. Aí ela percebe que o que mudou foi outra coisa completamente. Você sabe o que eu tô falando? ⬇️ Comenta aqui"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Viral</span>
+              <span class="tip-tag engagement">Pergunta no fim</span>
+              <span class="tip-tag">Sem música autoral</span>
+              <span class="tip-tag">30–60 seg</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">3 stories de apresentação do Reel</div>
+            <div class="post-copy">
+              Story 1: "Postei algo no feed que precisa que você veja" → seta pro Reel<br>
+              Story 2: Enquete: "Você treina alguma luta?" Sim / Nunca treinei<br>
+              Story 3: Responda a enquete com: "Se nunca treinou, você vai gostar do que estou preparando 👀"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag engagement">Enquete</span>
+              <span class="tip-tag cta">Direciona pro feed</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">TER</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Stories de bastidor — "Dia de treino"</div>
+            <div class="post-copy">
+              4–5 stories mostrando sua rotina de treino de forma real. Sem filtro exagerado. Suando, focada, humana.<br><br>
+              Story final com caixinha: <strong>"Qual é sua maior dificuldade hoje? Corpo, mente ou tempo?"</strong>
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag engagement">Caixinha de perguntas</span>
+              <span class="tip-tag">Humaniza</span>
+              <span class="tip-tag">Real > perfeito</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUA</td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">🖼️ Carrossel Feed</span>
+            <div class="post-title">"5 sinais de que a luta é pra você (mesmo sem saber)"</div>
+            <div class="post-copy">
+              Slide 1: "Você pensa que luta não é pra você. Esses 5 sinais dizem o contrário 👇"<br>
+              Slides 2–6: Um sinal por slide. Ex: "Você evita conflito por medo, não por escolha", "Você sente que poderia ser mais corajosa", etc.<br>
+              Slide 7: CTA — "Salva esse post. Você vai precisar lembrar disso."<br><br>
+              <strong>Legenda:</strong> "Quando eu comecei a lutar, eu não achei que era pra mim também. Qual desses sinais te identificou? Me conta nos comentários 👇"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Salvar = alcance</span>
+              <span class="tip-tag engagement">Comentários</span>
+              <span class="tip-tag viral">Compartilhável</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Repostar respostas da caixinha de terça</div>
+            <div class="post-copy">
+              Pegue as melhores respostas da caixinha do dia anterior e responda com vídeo curto de 15–30 seg.<br>
+              Isso cria conexão individual e mostra que você leu. Faça 3–4 respostas em vídeo.
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Relacionamento</span>
+              <span class="tip-tag engagement">Fideliza seguidor</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUI</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Story de lifestyle + enquete de opinião</div>
+            <div class="post-copy">
+              Mostre seu dia — academia, aluno(a), café, rotina. Humanize.<br><br>
+              Story com quiz: <strong>"Qual frase define você hoje?"</strong><br>
+              A) "Estou tentando me cuidar mais" B) "Quero ser mais forte mas não sei como começar"<br><br>
+              Responda quem votou em B com: "Então você precisa ver o que estou preparando 👀"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag engagement">Quiz</span>
+              <span class="tip-tag">Teaser sutil</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SEX</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"Defesa pessoal real: o que fazer se alguém te pegar pelo pulso"</div>
+            <div class="post-copy">
+              Tutorial simples de 30–45 seg. Mostre a situação + a saída. Objetivo: viralizar e salvar.<br><br>
+              <strong>Legenda:</strong> "Salva e manda pra uma amiga. Esse conteúdo pode ser mais importante do que você imagina. 🥊"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Alto potencial viral</span>
+              <span class="tip-tag">Salvar compulsório</span>
+              <span class="tip-tag engagement">Compartilhar</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">CTA pro Reel + enquete de segurança</div>
+            <div class="post-copy">
+              Story 1: "Postei um tutorial de defesa pessoal real. Vai no feed agora." → seta<br>
+              Story 2 (enquete): <strong>"Você já passou por uma situação de risco?"</strong> Sim / Não, mas já senti medo<br>
+              Story 3: Reaja às respostas de forma empática — sem explorar o sofrimento, com acolhimento real.
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag engagement">Enquete emocional</span>
+              <span class="tip-tag cta">Direciona feed</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SAB</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Stories pessoais + bastidor de fim de semana</div>
+            <div class="post-copy">
+              Mostre um momento real: família, academia, lazer, reflexão. 3–4 stories leves.<br>
+              Story final: <strong>caixinha aberta</strong> — "Me pergunta qualquer coisa sobre luta, autoconfiança ou vida de professora"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Humaniza a marca</span>
+              <span class="tip-tag engagement">Caixinha livre</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">DOM</td>
+        <td class="day-cell">
+          <div class="day-off">📵 Descanso — sem post obrigatório</div>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+<!-- SEMANA 2 -->
+<div class="week-block">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-num">Semana 2</span>
+    <span class="week-title">Criar identificação profunda — "Ela fala de mim"</span>
+    <span class="week-toggle">+</span>
+  </div>
+  <div class="week-body">
+    <table class="day-table">
+
+      <tr class="day-row">
+        <td class="day-label">SEG</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"A diferença entre a mulher que luta e a que não luta (não é o que você pensa)"</div>
+            <div class="post-copy">
+              <strong>Não é sobre força física.</strong> Use texto na tela + sua voz. Contraste de comportamentos: como ela se posiciona no trabalho, no relacionamento, na rua, com os filhos.<br><br>
+              <strong>Legenda:</strong> "Muitas mulheres passam a vida toda esperando se sentir prontas. A mulher que luta parou de esperar. Você tá esperando o quê?"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Viral</span>
+              <span class="tip-tag">Texto em tela</span>
+              <span class="tip-tag">Menos de 45 seg</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Responder perguntas da caixinha do sábado</div>
+            <div class="post-copy">
+              Responda em vídeo curto. Mostre que você leu e se importa. Isso é ouro para o engajamento.<br>
+              Feche com: "Semana que vem eu volto com mais. Ativa o sininho pra não perder 🔔"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Relacionamento</span>
+              <span class="tip-tag cta">Sininho</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">TER</td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">🖼️ Carrossel Feed</span>
+            <div class="post-title">"Por que eu criei o FFT — a história que nunca contei aqui"</div>
+            <div class="post-copy">
+              Slide 1: "Existe uma razão real por trás do FFT. E hoje eu vou te contar."<br>
+              Slide 2–5: Sua história. O que te motivou. Uma dor real que você viveu ou viu nas suas alunas.<br>
+              Slide 6: "O FFT nasceu porque toda mulher merece se sentir segura no próprio corpo."<br>
+              Slide 7: "Segue aqui pra acompanhar o que vem por aí 👇"<br><br>
+              <strong>Legenda:</strong> "Tem histórias que mudam tudo. Essa foi a minha. Qual é a sua? Me conta nos comentários."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">História de origem</span>
+              <span class="tip-tag viral">Alto salvamento</span>
+              <span class="tip-tag engagement">Comentários</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUA</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Bastidor da aula + depoimento de aluna</div>
+            <div class="post-copy">
+              Grave um momento de aula (pede autorização à aluna).<br>
+              Peça uma aluna para gravar 15 seg falando o que mudou depois de treinar FFT.<br>
+              Legenda do story: "Esse tipo de coisa é o motivo de eu fazer o que faço 🥊"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Prova social</span>
+              <span class="tip-tag">Humaniza</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUI</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"3 golpes que toda mulher deveria saber" (tutorial rápido)</div>
+            <div class="post-copy">
+              Tutorial prático. Mostre 3 golpes básicos do FFT. Tom: didático, acessível, sem intimidar.<br><br>
+              <strong>Legenda:</strong> "Salva esse Reel. E manda pra uma amiga que você quer que fique mais segura. 🥊 Qual dos 3 você conseguiu fazer?"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Muito compartilhável</span>
+              <span class="tip-tag">Salva compulsório</span>
+              <span class="tip-tag engagement">Comentário + desafio</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Enquete de autoavaliação</div>
+            <div class="post-copy">
+              "Como você se sente hoje quando pensa em segurança pessoal?"<br>
+              A) Tranquila, sei me cuidar &nbsp; B) Preocupada, mas não sei o que fazer<br><br>
+              Para quem votou B, responda no DM: "Fica aqui. Tenho algo especial chegando pra você."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag engagement">DM direto</span>
+              <span class="tip-tag">Qualifica lead</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SEX</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Story de reflexão de sexta</div>
+            <div class="post-copy">
+              Texto na tela, fonte forte:<br>
+              <strong>"Não é sobre aprender a bater. É sobre não precisar ter medo de viver."</strong><br><br>
+              Enquete: "Isso te tocou?" Sim, muito / Já pensei nisso
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Frase de impacto</span>
+              <span class="tip-tag engagement">Enquete simples</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SAB</td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">📸 Foto Feed</span>
+            <div class="post-title">Foto de treino com copy emocional</div>
+            <div class="post-copy">
+              Use a foto que você enviou ou outra de treino forte.<br><br>
+              <strong>Legenda:</strong> "Tem dias que o treino é pesado. O corpo cansa. A cabeça quer parar.<br>Mas eu não treino só pro corpo.<br>Eu treino pra ser a mulher que não para quando a vida fica difícil.<br><br>Você sabe do que eu tô falando? ❤️"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">Alta identificação</span>
+              <span class="tip-tag engagement">Comentários</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FASE 2 — AUTORIDADE
+══════════════════════════════════════ -->
+<div class="phase-header ph2">
+  <div class="ph-icon">🏆</div>
+  <div>
+    <div class="ph-title">FASE 2 — CONSTRUÇÃO DE AUTORIDADE</div>
+    <div class="ph-desc">Semanas 3 e 4 · Posicionar você como a maior referência em luta feminina no Brasil. O público precisa ver que você é ÚNICA e que ninguém faz o que você faz.</div>
+  </div>
+  <div class="ph-goal">
+    <div class="ph-goal-label">Meta de views</div>
+    <div class="ph-goal-val">800 → 1.500</div>
+  </div>
+</div>
+
+<!-- SEMANA 3 -->
+<div class="week-block">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-num">Semana 3</span>
+    <span class="week-title">Autoridade técnica — "Ela realmente entende disso"</span>
+    <span class="week-toggle">+</span>
+  </div>
+  <div class="week-body">
+    <table class="day-table">
+
+      <tr class="day-row">
+        <td class="day-label">SEG</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"Por que o FFT é diferente de qualquer outra aula de luta"</div>
+            <div class="post-copy">
+              Explique em 45 seg o que diferencia o FFT do boxe, muay thai, defesa pessoal comum. A abordagem feminina, os movimentos, a mentalidade.<br><br>
+              <strong>Legenda:</strong> "Não criei o FFT por acidente. Criei porque percebi que nenhum método ensinava luta pensando na mulher de verdade. Quer entender mais? Comenta 'QUERO' aqui embaixo."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Diferenciação</span>
+              <span class="tip-tag engagement">Palavra mágica no comentário</span>
+              <span class="tip-tag">Constrói autoridade</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">TER</td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">🖼️ Carrossel Feed</span>
+            <div class="post-title">"O que ninguém te conta sobre autoconfiança" (7 verdades)</div>
+            <div class="post-copy">
+              Slide 1: "Autoconfiança não vem de palavras bonitas. Vem de fazer coisas difíceis. 7 verdades que mudaram a forma como eu treino mulheres:"<br>
+              Slides 2–8: Uma verdade por slide. Ex: "Confiança não é ausência de medo. É agir apesar dele."<br>
+              Último slide: "Qual dessas te marcou mais? Comenta o número 👇"<br><br>
+              <strong>Legenda:</strong> "Passei anos tentando entender de onde vem a confiança real. Esse carrossel é o que aprendi."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Muito salvável</span>
+              <span class="tip-tag engagement">Número no comentário = dados</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Mostra credenciais de forma natural</div>
+            <div class="post-copy">
+              Story 1: Foto da faixa preta ou do diploma com texto: "10+ anos de tatame. Esse é meu currículo real."<br>
+              Story 2: "E o mais importante não foi o que aprendi a fazer. Foi o que aprendi a ser."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Autoridade</span>
+              <span class="tip-tag">Natural, não arrogante</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUI</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"A situação que mais me assusta como professora de luta"</div>
+            <div class="post-copy">
+              Fale sobre uma situação real (ou composta) em que uma aluna quase foi vítima e como a luta fez diferença. Tom: sério, humano, sem sensacionalismo.<br><br>
+              <strong>Legenda:</strong> "Nunca esqueci esse dia. E foi ele que confirmou que o que faço importa de verdade."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">Alta emoção</span>
+              <span class="tip-tag">Constrói causa</span>
+              <span class="tip-tag engagement">Comentários intensos</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SEX</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Bastidor da academia + pergunta de opinião</div>
+            <div class="post-copy">
+              Mostre as alunas treinando (com permissão). Grave 15 seg com uma aluna sorrindo depois do treino.<br><br>
+              Caixinha: <strong>"Qual seria a sua maior dificuldade pra começar a treinar luta em casa?"</strong><br>
+              Use as respostas como copy pras próximas semanas.
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag engagement">Pesquisa de objeções</span>
+              <span class="tip-tag">Prova social</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+<!-- SEMANA 4 -->
+<div class="week-block">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-num">Semana 4</span>
+    <span class="week-title">Autoridade de resultado — "Alunas reais, transformações reais"</span>
+    <span class="week-toggle">+</span>
+  </div>
+  <div class="week-body">
+    <table class="day-table">
+
+      <tr class="day-row">
+        <td class="day-label">SEG</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"Ela chegou com medo. Olha ela hoje." — Transformação de aluna</div>
+            <div class="post-copy">
+              Peça autorização de uma aluna para contar/mostrar a transformação dela. Pode ser depoimento em câmera ou você narrando com imagens de aula.<br><br>
+              <strong>Legenda:</strong> "Quando ela chegou, mal conseguia olhar nos olhos. Hoje ela entra em qualquer sala com a cabeça erguida. Isso é o FFT."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Prova social poderosa</span>
+              <span class="tip-tag engagement">Comentários</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUA</td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">🖼️ Carrossel Feed</span>
+            <div class="post-title">"Antes e depois real — não do corpo, da mulher"</div>
+            <div class="post-copy">
+              Slide 1: "Essa é a transformação que ninguém fotografa. Mas eu preciso te mostrar."<br>
+              Slides com pares: ANTES "evitava sair sozinha à noite" → DEPOIS "vai onde quer com confiança"<br>
+              Último: "Você reconhece alguém nessa história?"<br><br>
+              <strong>Legenda:</strong> "Não treinamos para o espelho. Treinamos para a vida."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Muito compartilhável</span>
+              <span class="tip-tag">Frase de impacto</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Teaser sutil do produto</div>
+            <div class="post-copy">
+              Story 1: "Tenho trabalhado em algo que nunca fiz antes..."<br>
+              Story 2: "Algo pra mulher que não pode vir até mim fisicamente mas quer todo esse resultado."<br>
+              Story 3 (enquete): "Você moraria em Uberaba pra treinar comigo?" Queria sim / Impossível, moro longe<br>
+              Use o "moro longe" como gancho na semana seguinte.
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">1º teaser do produto</span>
+              <span class="tip-tag engagement">Enquete de localização</span>
+              <span class="tip-tag viral">Curiosidade</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SEX</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"Uma coisa que toda mulher forte faz diferente"</div>
+            <div class="post-copy">
+              Conteúdo de mentalidade e autoconfiança. 30–40 seg, texto em tela + voz. Provocativo e inspiracional.<br><br>
+              <strong>Legenda:</strong> "Não é sobre nunca ter medo. É sobre agir mesmo com medo. Qual parte disso você já pratica? Me conta 👇"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Viral</span>
+              <span class="tip-tag engagement">Comentários</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FASE 3 — DESEJO
+══════════════════════════════════════ -->
+<div class="phase-header ph3">
+  <div class="ph-icon">🎯</div>
+  <div>
+    <div class="ph-title">FASE 3 — CRIAÇÃO DE DESEJO PELO PRODUTO</div>
+    <div class="ph-desc">Semanas 5 e 6 · O público já te conhece e confia. Agora você cria a necessidade: "Quero isso. Quando vai sair?" Ainda sem vender diretamente.</div>
+  </div>
+  <div class="ph-goal">
+    <div class="ph-goal-label">Meta de views</div>
+    <div class="ph-goal-val">1.500 → 2.500</div>
+  </div>
+</div>
+
+<!-- SEMANA 5 -->
+<div class="week-block">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-num">Semana 5</span>
+    <span class="week-title">Revelar o produto — "Ela está construindo algo novo"</span>
+    <span class="week-toggle">+</span>
+  </div>
+  <div class="week-body">
+    <table class="day-table">
+
+      <tr class="day-row">
+        <td class="day-label">SEG</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"Finalmente vou revelar o que estou construindo"</div>
+            <div class="post-copy">
+              <strong>Vídeo de bastidor de gravação:</strong> Mostre você se preparando pra gravar as aulas. Câmera, iluminação, roupa de treino. 30 seg.<br><br>
+              <strong>Legenda:</strong> "Tô gravando algo que nunca fiz antes. Um programa completo de luta pra mulher que não pode me ver presencialmente. Fica ligada — em breve."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Revelação do produto</span>
+              <span class="tip-tag viral">Curiosidade máxima</span>
+              <span class="tip-tag engagement">Salvar + comentar</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Sequência de 5 stories de revelação</div>
+            <div class="post-copy">
+              1: "Tô finalmente falando sobre o projeto que engavetei 3 vezes por medo."<br>
+              2: "É um programa de luta. Pra fazer em casa. Do zero."<br>
+              3: "Pra mulher que mora longe, que não tem tempo, que nunca pisou num tatame."<br>
+              4: Enquete — "Isso é pra você?" Sim, com certeza / Quero saber mais<br>
+              5: "Manda QUERO no DM se quiser ser avisada quando abrir 🥊"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag cta">DM = lista quente</span>
+              <span class="tip-tag engagement">Enquete</span>
+              <span class="tip-tag">Lista de espera</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUA</td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">🖼️ Carrossel Feed</span>
+            <div class="post-title">"Por que eu nunca lancei um produto online antes (e por que agora é diferente)"</div>
+            <div class="post-copy">
+              Slide 1: "Passei anos dizendo que nunca faria isso. Mudei de ideia."<br>
+              Slides 2–5: Razões honestas — não queria produto raso, queria garantir que funcionasse, precisava criar do zero para mulheres sem experiência.<br>
+              Slide 6: "E finalmente chegou o momento certo. Entra na lista de espera 👇"<br><br>
+              <strong>Legenda:</strong> "Link na bio pra entrar na lista. Quem entrar primeiro garante condição especial de lançamento."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag cta">Link na bio — lista de espera</span>
+              <span class="tip-tag">Antecipação</span>
+              <span class="tip-tag">Honestidade vende</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUI</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Bastidor de gravação das aulas</div>
+            <div class="post-copy">
+              Grave 2–3 stories mostrando os bastidores: setup da câmera, você treinando sozinha pra câmera, tomando água entre takes.<br>
+              Story final: "X pessoas já entraram na lista de espera. Entra também: link na bio 🥊"<br>
+              (Use o número real mesmo que seja pequeno — gera prova social)
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">FOMO</span>
+              <span class="tip-tag cta">Link na bio</span>
+              <span class="tip-tag">Prova social em tempo real</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SEX</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"O módulo que eu mais tive medo de gravar" (prévia do Módulo 3 — Defesa Pessoal)</div>
+            <div class="post-copy">
+              Mostre um trecho curto de um dos treinos do programa. 15–20 seg de prévia + você narrando.<br><br>
+              <strong>Legenda:</strong> "Esse é um dos módulos do programa. Defesa pessoal real. Não teórico. Não de academia. Real. O que você precisaria saber se estivesse sozinha. Programa abre em breve."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Prévia do produto</span>
+              <span class="tip-tag viral">Alta retenção</span>
+              <span class="tip-tag engagement">Comentários + salvar</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+<!-- SEMANA 6 -->
+<div class="week-block">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-num">Semana 6</span>
+    <span class="week-title">Intensificar o desejo — "Eu preciso disso"</span>
+    <span class="week-toggle">+</span>
+  </div>
+  <div class="week-body">
+    <table class="day-table">
+
+      <tr class="day-row">
+        <td class="day-label">SEG</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"O que você aprende nas 3 primeiras semanas do FFT em Casa"</div>
+            <div class="post-copy">
+              Mostre em 45 seg os 3 módulos principais de forma visual e dinâmica. Sem preço. Sem vender. Só mostrar o valor.<br><br>
+              <strong>Legenda:</strong> "Imagina começar uma segunda-feira sabendo que em 21 dias você vai ser uma mulher diferente. Esse programa está chegando. Link na bio pra lista de espera."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Apresentação do programa</span>
+              <span class="tip-tag cta">Lista de espera</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">TER</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Série "A mulher que vai se transformar" — quebra de objeções em stories</div>
+            <div class="post-copy">
+              Story 1: "Você disse que não tem tempo. Esses treinos têm 20 minutos."<br>
+              Story 2: "Você disse que não tem espaço. Sua sala serve."<br>
+              Story 3: "Você disse que nunca lutou. Esse programa foi feito pra quem nunca lutou."<br>
+              Story 4: "Qual era a sua desculpa?" Enquete: Tempo / Espaço / Experiência / Outra<br>
+              Story 5: "Nenhuma delas vai parar você dessa vez 🥊"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Quebra de objeções</span>
+              <span class="tip-tag engagement">Enquete</span>
+              <span class="tip-tag viral">Sequência forte</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUA</td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">🖼️ Carrossel Feed</span>
+            <div class="post-title">"21 dias. O que muda em uma mulher que decide começar a lutar"</div>
+            <div class="post-copy">
+              Cada slide = um dia ou semana de transformação.<br>
+              Dia 1: "Você faz seu primeiro soco. Parece ridículo. Mas você faz."<br>
+              Dia 7: "Você já consegue combinar 3 movimentos. Seu corpo está aprendendo."<br>
+              Dia 14: "Você está mais reta. Mais presente. Mais você."<br>
+              Dia 21: "Você é a mulher que começou. E esse é só o começo."<br><br>
+              <strong>Legenda:</strong> "Em 21 dias isso pode ser você. O programa abre essa semana. Ativa o sininho 🔔"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag viral">🚀 Muito viral</span>
+              <span class="tip-tag cta">Sininho = aviso de abertura</span>
+              <span class="tip-tag">Contagem regressiva</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SEX</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Anúncio da data de abertura</div>
+            <div class="post-copy">
+              Story 1: "Na semana que vem, o programa abre."<br>
+              Story 2: "Preço especial de lançamento só por 5 dias."<br>
+              Story 3: "Quem está na lista de espera sabe antes de todo mundo."<br>
+              Story 4 (contagem): Timer com data de abertura<br>
+              Story 5 (CTA final): "Link na bio. Última chance de entrar na lista antes da abertura."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag cta">Urgência real</span>
+              <span class="tip-tag">Data de abertura</span>
+              <span class="tip-tag">Lista = primeiro acesso</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FASE 4 — LANÇAMENTO
+══════════════════════════════════════ -->
+<div class="phase-header ph4">
+  <div class="ph-icon">🚀</div>
+  <div>
+    <div class="ph-title">FASE 4 — LANÇAMENTO E VENDAS</div>
+    <div class="ph-desc">Semanas 7 e 8 · Carrinho aberto. Conteúdo 100% focado em conversão. O público está quente, pronto, ansioso. Agora você apresenta a oferta com clareza e urgência.</div>
+  </div>
+  <div class="ph-goal">
+    <div class="ph-goal-label">Meta de views</div>
+    <div class="ph-goal-val">2.500 → 4.000+</div>
+  </div>
+</div>
+
+<!-- SEMANA 7 -->
+<div class="week-block">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-num">Semana 7</span>
+    <span class="week-title">CARRINHO ABERTO — Dias 1 a 5</span>
+    <span class="week-toggle">+</span>
+  </div>
+  <div class="week-body">
+    <table class="day-table">
+
+      <tr class="day-row">
+        <td class="day-label">SEG<br><small style="color:#b5399a;font-size:9px;font-weight:700;">DIA 1</small></td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel — LANÇAMENTO</span>
+            <div class="post-title">🚨 "O FFT em Casa está aberto"</div>
+            <div class="post-copy">
+              Vídeo com energia genuína — não forçada. Você na academia, olhando pra câmera:<br><br>
+              "Passei meses construindo isso. Testando. Regravando. Porque queria que fosse perfeito pra você.<br>O FFT em Casa está aberto. 21 dias. Você. Em casa. Do zero.<br>R$97 por lançamento. Link na bio. Vai lá."<br><br>
+              <strong>Legenda:</strong> "Esse é o programa que eu queria ter tido quando comecei. Agora ele é seu. Link na bio 🥊"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag cta">Link na bio = compra</span>
+              <span class="tip-tag viral">🚀 Abertura</span>
+              <span class="tip-tag">Postagem de manhã</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Stories — 6 stories</span>
+            <div class="post-title">Sequência completa de abertura de carrinho</div>
+            <div class="post-copy">
+              S1: "É hoje." (texto preto, fundo simples)<br>
+              S2: "O FFT em Casa está aberto. 21 dias pra você mudar o que mais quer mudar."<br>
+              S3: O que está incluso (bullets visuais rápidos)<br>
+              S4: Preço: "R$97 por tempo limitado. Depois sobe."<br>
+              S5: Garantia: "7 dias. Se não gostar, devolvo tudo. Sem pergunta."<br>
+              S6 CTA: "Link na bio. Vai lá. Você não vai se arrepender." 🥊 + link adesivo
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag cta">Link adesivo direto</span>
+              <span class="tip-tag">Postagem às 8h + 20h</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">TER<br><small style="color:#b5399a;font-size:9px;font-weight:700;">DIA 2</small></td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Stories — Prova Social</span>
+            <div class="post-title">Primeiras alunas + bastidor do programa</div>
+            <div class="post-copy">
+              S1: Screenshot de confirmação de compra (com nome oculto): "Já tem X mulheres dentro 🥊"<br>
+              S2–3: Bastidor de uma aula do programa — prévia real do conteúdo<br>
+              S4: Enquete — "Você já entrou?" Sim, estou dentro! / Ainda não, mas quero<br>
+              S5: Para quem disse "quero": "Então vai no link da bio agora. Preço sobe em breve."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Prova social em tempo real</span>
+              <span class="tip-tag cta">FOMO</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUA<br><small style="color:#b5399a;font-size:9px;font-weight:700;">DIA 3</small></td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">🖼️ Carrossel Feed — VENDA</span>
+            <div class="post-title">"Por que o FFT em Casa vale cada centavo"</div>
+            <div class="post-copy">
+              Slide 1: "Você gastaria R$97 em algo que pode mudar a forma como você se move pelo mundo?"<br>
+              Slides 2–5: Valor de cada módulo destrinchado<br>
+              Slide 6: Comparativo: "1 mês de academia presencial = R$150+. 21 dias de FFT em Casa = R$97. Uma vez. Para sempre."<br>
+              Slide 7: "Link na bio. Vai lá." 🥊<br><br>
+              <strong>Legenda:</strong> "Não é sobre o preço. É sobre o que você vai sentir daqui a 21 dias."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag cta">Link na bio</span>
+              <span class="tip-tag">Quebra barreira do preço</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Stories — Objeções</span>
+            <div class="post-title">Quebra de objeção do dia</div>
+            <div class="post-copy">
+              "Você está pensando: 'Mas eu nunca lutei na vida.'"<br>
+              "Eu sei. Esse programa foi feito pra você."<br>
+              "Nenhuma experiência necessária. Só vontade."<br>
+              CTA: Link na bio 🥊
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Objeção principal</span>
+              <span class="tip-tag cta">CTA direto</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUI<br><small style="color:#b5399a;font-size:9px;font-weight:700;">DIA 4</small></td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Stories — Depoimento</span>
+            <div class="post-title">Primeiro depoimento de aluna do programa + urgência</div>
+            <div class="post-copy">
+              Se tiver: screenshot ou vídeo de uma aluna que já começou<br>
+              Se não tiver: depoimento de aluna da academia presencial<br><br>
+              Após depoimento:<br>
+              S final: "Últimas 48h no preço de R$97. Depois sobe."<br>
+              CTA: "Link na bio. Última chance de entrar no preço de lançamento."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Prova social</span>
+              <span class="tip-tag cta">Urgência de prazo</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SEX<br><small style="color:#b5399a;font-size:9px;font-weight:700;">DIA 5</small></td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel — ÚLTIMO DIA</span>
+            <div class="post-title">"Hoje é o último dia no preço de R$97"</div>
+            <div class="post-copy">
+              Vídeo direto, olho na câmera, sem rodeios:<br><br>
+              "Hoje é o último dia que o FFT em Casa fica em R$97.<br>Amanhã o preço muda.<br>Se você tem acompanhado aqui, você já sabe o que esse programa é.<br>A única pergunta é: você vai entrar agora ou vai se arrepender amanhã?"<br><br>
+              <strong>Legenda:</strong> "Você esperou semanas. O momento é agora. Link na bio. 🥊"
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag cta">CTA mais direto do lançamento</span>
+              <span class="tip-tag viral">FOMO máximo</span>
+              <span class="tip-tag">Postar 3x: manhã, tarde, noite</span>
+            </div>
+          </div>
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Stories — 3 momentos</span>
+            <div class="post-title">3 rodadas de stories no último dia</div>
+            <div class="post-copy">
+              <strong>8h:</strong> "Bom dia. Último dia de R$97. Link na bio." 🥊<br>
+              <strong>13h:</strong> "X horas restantes. X pessoas já entraram. Vai entrar também?" Link<br>
+              <strong>21h:</strong> "Última chamada. Meia-noite o preço muda. Você sabe o que fazer." 🥊 Link
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag cta">3x no mesmo dia</span>
+              <span class="tip-tag">Urgência real</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+<!-- SEMANA 8 -->
+<div class="week-block">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-num">Semana 8</span>
+    <span class="week-title">PÓS-LANÇAMENTO — Consolidar, nutrir e reabrir</span>
+    <span class="week-toggle">+</span>
+  </div>
+  <div class="week-body">
+    <table class="day-table">
+
+      <tr class="day-row">
+        <td class="day-label">SEG</td>
+        <td class="day-cell">
+          <div class="post-card story">
+            <span class="post-type-badge badge-story">📱 Story</span>
+            <div class="post-title">Agradecimento + próximos passos</div>
+            <div class="post-copy">
+              "O lançamento acabou. Não tenho palavras pra descrever o que estou sentindo."<br>
+              "X mulheres entraram. X histórias que vão mudar."<br>
+              "Obrigada por confiar em mim. Vou honrar essa confiança dentro do programa 🥊"<br>
+              "Quem não entrou: o programa permanece aberto no preço normal. Link na bio."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Gratidão genuína</span>
+              <span class="tip-tag cta">Porta não fecha totalmente</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">QUA</td>
+        <td class="day-cell">
+          <div class="post-card reel">
+            <span class="post-type-badge badge-reel">🎬 Reel</span>
+            <div class="post-title">"O que acontece na primeira semana do FFT em Casa" — conteúdo de alunas</div>
+            <div class="post-copy">
+              Se já tiver feedback de alunas: use. Se não, grave você mesma fazendo os exercícios.<br><br>
+              <strong>Legenda:</strong> "Elas começaram. Você pode começar hoje também. Link na bio."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Prova social contínua</span>
+              <span class="tip-tag cta">Venda contínua</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="day-row">
+        <td class="day-label">SEX</td>
+        <td class="day-cell">
+          <div class="post-card feed">
+            <span class="post-type-badge badge-feed">🖼️ Carrossel Feed</span>
+            <div class="post-title">"O que uma aluna me mandou no DM 7 dias depois de começar o FFT"</div>
+            <div class="post-copy">
+              Use um depoimento real (com autorização) de forma visual e emocional.<br><br>
+              <strong>Legenda:</strong> "Esse é o motivo de tudo. Programa ainda aberto. Link na bio."
+            </div>
+            <div class="post-tips">
+              <span class="tip-tag">Prova social de resultado</span>
+              <span class="tip-tag cta">Venda evergreen</span>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<!-- TIPS SECTION -->
+<div class="tips-section">
+  <p class="box-title" style="padding:0 0 16px;">📌 Regras de ouro para executar esse cronograma</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-card-icon">📱</div>
+      <div class="tip-card-title">Stories todo dia, sem exceção</div>
+      <p>O algoritmo do Instagram recompensa consistência nos Stories. Mesmo que seja só 2 stories de bastidor simples — apareça todos os dias. O intervalo mata o alcance.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon">🎬</div>
+      <div class="tip-card-title">Reels são seu motor de crescimento</div>
+      <p>Priorize Reels sobre tudo. São eles que trazem pessoas novas. Cada Reel de defesa pessoal ou transformação tem altíssimo potencial viral. Mínimo 2 por semana.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon">💬</div>
+      <div class="tip-card-title">Responda TODOS os comentários</div>
+      <p>Especialmente nas primeiras horas após postar. O algoritmo considera a velocidade de engajamento. Responda com frases curtas que incentivem mais comentários.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon">🎯</div>
+      <div class="tip-card-title">Uma CTA por post, nunca duas</div>
+      <p>"Comenta aqui" OU "salva" OU "link na bio". Nunca os três juntos. Quanto mais específica a instrução, maior a taxa de ação.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon">⏰</div>
+      <div class="tip-card-title">Horários ideais para postar</div>
+      <ul>
+        <li>Feed/Reels: terça a quinta, 18h–20h</li>
+        <li>Stories: 7h–9h (manhã) e 19h–21h (noite)</li>
+        <li>Sábado: 10h–12h performa bem para carrossel</li>
+        <li>Evite domingo à noite para venda</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon">📊</div>
+      <div class="tip-card-title">KPIs para acompanhar semanalmente</div>
+      <ul>
+        <li>Views médias de Stories (meta: +30% por semana)</li>
+        <li>Salvamentos no Feed (meta: +5% dos alcançados)</li>
+        <li>DMs recebidos após CTAs</li>
+        <li>Novos seguidores por Reel</li>
+        <li>Cliques no link da bio (semana 5 em diante)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:48px 24px 32px;color:#a89fba;font-size:12px;font-family:'Inter',sans-serif;">
+  Cronograma criado para @millenagomesf · FFT em Casa · Estratégia de 8 semanas
+</div>
+
+<script>
+function toggleWeek(header) {
+  const block = header.parentElement;
+  block.classList.toggle('open');
+}
+// Open first week by default — already done in HTML
+</script>
+</body>
+</html>
